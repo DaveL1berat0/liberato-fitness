@@ -9026,6 +9026,38 @@ try{ APP_VERSION="v40"; APP_BUILD="2026-08-19";
   }catch(e){}
 })();
 
+/* ═══════════════════════════════════════════════════════════════════════
+   V67 — PESO VÁLIDO O NO SE GUARDA (Regla #1: ningún dato inventado)
+   Con la casilla vacía o ilegible, saveCI copiaba el peso anterior como
+   medida de hoy; y aceptaba errores de dedo (749). Ahora no guarda y lo
+   dice dentro del modal (#notifs queda detrás de #mov en el móvil).
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){
+  if(window.__v67) return; window.__v67=true;
+  var _save=window.saveCI;
+  if(typeof _save==='function'){
+    window.saveCI=saveCI=function(){
+      var el=document.getElementById('ci-w');
+      if(el){
+        var w=Number(el.value);
+        if(!el.value || !(w>=30 && w<=250)){
+          var a=document.getElementById('v67-aviso');
+          if(!a){ a=document.createElement('div'); a.id='v67-aviso'; a.setAttribute('role','alert');
+            a.style.cssText='color:var(--orange);font-size:12px;text-align:center;margin-top:8px;line-height:1.4;';
+            el.parentNode.appendChild(a); }
+          a.textContent='No se guardó: escribe tu peso de hoy en kg (entre 30 y 250).';
+          try{ el.focus(); }catch(e){}
+          return;
+        }
+      }
+      return _save.apply(this,arguments);
+    };
+  }
+  try{ APP_VERSION="v67"; APP_BUILD="2026-12-23";
+    var _vb=document.getElementById('v33-badge'); if(_vb) _vb.textContent=APP_VERSION+" · "+APP_BUILD;
+  }catch(e){}
+})();
+
 </script>
 
   <button id="ai-chat-btn" onclick="toggleChat()" title="Coach AI">&#x1F4AC;</button>
