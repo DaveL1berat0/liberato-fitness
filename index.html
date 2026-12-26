@@ -9058,6 +9058,38 @@ try{ APP_VERSION="v40"; APP_BUILD="2026-08-19";
   }catch(e){}
 })();
 
+/* ═══════════════════════════════════════════════════════════════════════
+   V68 — EL PESO DEL REPORTE TAMBIÉN SE VALIDA (misma regla que v67)
+   «Importar reporte → Aplicar» escribía 749, 0 o vacío. Si el peso va
+   marcado y no está entre 30 y 250 kg no se aplica nada y el motivo sale
+   dentro del modal; al desmarcarlo se aplican los demás valores.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){
+  if(window.__v68) return; window.__v68=true;
+  var _apply=window._applyReport;
+  if(typeof _apply==='function'){
+    window._applyReport=function(){
+      var c=document.querySelector('#mc input[type=checkbox][data-k="weight"]');
+      if(c && c.checked){
+        var w=Number((window.__report||{}).weight);
+        if(!(w>=30 && w<=250)){
+          var a=document.getElementById('v68-aviso');
+          if(!a){ a=document.createElement('div'); a.id='v68-aviso'; a.setAttribute('role','alert');
+            a.style.cssText='color:var(--orange);font-size:12px;text-align:center;padding:8px 20px 0;line-height:1.4;';
+            var pie=document.querySelector('#mc .mf'); pie.parentNode.insertBefore(a, pie); }
+          a.textContent='No se guardó nada: el peso del reporte no está entre 30 y 250 kg. Desmarca «Peso» para aplicar el resto.';
+          try{ a.scrollIntoView({block:'nearest'}); }catch(e){}
+          return;
+        }
+      }
+      return _apply.apply(this,arguments);
+    };
+  }
+  try{ APP_VERSION="v68"; APP_BUILD="2026-12-26";
+    var _vb=document.getElementById('v33-badge'); if(_vb) _vb.textContent=APP_VERSION+" · "+APP_BUILD;
+  }catch(e){}
+})();
+
 </script>
 
   <button id="ai-chat-btn" onclick="toggleChat()" title="Coach AI">&#x1F4AC;</button>
